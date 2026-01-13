@@ -110,7 +110,7 @@ function requireAdmin() {
 function getPaginationParams(page = 1, limit = 100) {
     return `?page=${page}&limit=${limit}`;
 }
-
+//config
 // Export
 window.API_BASE_URL = API_BASE_URL;
 window.API_ENDPOINTS = API_ENDPOINTS;
