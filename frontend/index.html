@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Heritage API</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏛️</text></svg>">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-landmark"></i>
+                Nusantara<span>Heritage</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html" class="active"><i class="fas fa-home"></i> Home</a>
+                <a href="#features"><i class="fas fa-star"></i> Features</a>
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html" class="btn btn-primary btn-sm"><i class="fas fa-user-plus"></i> Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Nusantara Heritage API</h1>
+            <p>Portal resmi untuk mengakses data budaya Indonesia melalui REST API. Dapatkan API Key gratis untuk mulai mengintegrasikan data budaya dalam aplikasi Anda.</p>
+            
+            <div class="hero-buttons">
+                <a href="register.html" class="btn btn-primary">
+                    <i class="fas fa-key"></i> Dapatkan API Key
+                </a>
+                <a href="login.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    <i class="fas fa-sign-in-alt"></i> Login Admin/User
+                </a>
+                <a href="#documentation" class="btn btn-outline" style="color: white; border-color: white;">
+                    <i class="fas fa-book"></i> Dokumentasi
+                </a>
+            </div>
+            
+            <!-- API Status -->
+            <div class="api-status" style="margin-top: 40px;">
+                <div style="background: rgba(255,255,255,0.1); padding: 15px; border-radius: var(--border-radius); display: inline-block;">
+                    <p style="margin: 0; display: flex; align-items: center; gap: 10px; color: white;">
+                        <span id="apiStatusDot" style="display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #10b981;"></span>
+                        <span>API Status: <strong id="apiStatusText">Online</strong></span>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" style="background: white; padding: 100px 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: var(--dark);">Fitur Unggulan</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <!-- Feature 1 -->
+                <div class="feature-card" style="background: var(--light); padding: 30px; border-radius: var(--border-radius);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3>Data Lengkap</h3>
+                    <p>Akses ratusan data budaya Indonesia termasuk batik, tarian tradisional, dan warisan budaya lainnya.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card" style="background: var(--light); padding: 30px; border-radius: var(--border-radius);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h3>API Key Authentication</h3>
+                    <p>Sistem keamanan berbasis API Key dengan rate limiting untuk menjaga stabilitas API.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card" style="background: var(--light); padding: 30px; border-radius: var(--border-radius);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Real-time Analytics</h3>
+                    <p>Dashboard admin dengan statistik real-time untuk monitoring penggunaan API.</p>
+                </div>
+                
+                <!-- Feature 4 -->
+                <div class="feature-card" style="background: var(--light); padding: 30px; border-radius: var(--border-radius);">
+                    <div style="font-size: 3rem; color: var(--primary); margin-bottom: 20px;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Dual Role System</h3>
+                    <p>Sistem dual role: Admin untuk manajemen data, User untuk konsumsi API.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="documentation" style="background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%); color: white; padding: 100px 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 50px; color: white;">Dokumentasi API</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <!-- Endpoint 1 -->
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: var(--border-radius); backdrop-filter: blur(10px);">
+                    <h3 style="color: white;">Register User</h3>
+                    <p><code>POST /api/user/register</code></p>
+                    <p>Mendaftar untuk mendapatkan API Key.</p>
+                </div>
+                
+                <!-- Endpoint 2 -->
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: var(--border-radius); backdrop-filter: blur(10px);">
+                    <h3 style="color: white;">Get API Info</h3>
+                    <p><code>GET /api/user/info</code></p>
+                    <p>Mendapatkan informasi API Key (butuh header x-api-key).</p>
+                </div>
+                
+                <!-- Endpoint 3 -->
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: var(--border-radius); backdrop-filter: blur(10px);">
+                    <h3 style="color: white;">Data Batik</h3>
+                    <p><code>GET /api/batik-patterns</code></p>
+                    <p>Mengambil data batik Indonesia (butuh API Key).</p>
+                </div>
+                
+                <!-- Endpoint 4 -->
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: var(--border-radius); backdrop-filter: blur(10px);">
+                    <h3 style="color: white;">Data Tarian</h3>
+                    <p><code>GET /api/traditional-dances</code></p>
+                    <p>Mengambil data tarian tradisional (butuh API Key).</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center; margin-top: 50px;">
+                <a href="#" class="btn btn-primary">
+                    <i class="fas fa-book"></i> Lihat Dokumentasi Lengkap
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: white; padding: 80px 0; text-align: center;">
+        <div class="container">
+            <h2 style="color: var(--dark); margin-bottom: 20px;">Siap Menggunakan API?</h2>
+            <p style="color: var(--gray); max-width: 600px; margin: 0 auto 30px;">Daftar sekarang dan dapatkan API Key gratis untuk 1000 request per hari.</p>
+            <a href="register.html" class="btn btn-primary" style="font-size: 1.2rem; padding: 15px 30px;">
+                <i class="fas fa-rocket"></i> Mulai Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="background: var(--dark); color: white; padding: 50px 0; text-align: center;">
+        <div class="container">
+            <div class="logo" style="justify-content: center; margin-bottom: 20px;">
+                <i class="fas fa-landmark"></i>
+                Nusantara<span style="color: white;">Heritage</span>
+            </div>
+            <p style="color: rgba(255,255,255,0.7); margin-bottom: 30px;">Portal API Data Budaya Indonesia</p>
+            
+            <div style="display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; flex-wrap: wrap;">
+                <a href="index.html" style="color: rgba(255,255,255,0.7);">Home</a>
+                <a href="#features" style="color: rgba(255,255,255,0.7);">Features</a>
+                <a href="#documentation" style="color: rgba(255,255,255,0.7);">Documentation</a>
+                <a href="login.html" style="color: rgba(255,255,255,0.7);">Login</a>
+                <a href="register.html" style="color: rgba(255,255,255,0.7);">Register</a>
+            </div>
+            
+            <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">
+                &copy; 2024 Nusantara Heritage API. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <script src="config.js"></script>
+    <script>
+        // Check API status
+        async function checkApiStatus() {
+            try {
+                const response = await fetch(API_ENDPOINTS.root);
+                const dot = document.getElementById('apiStatusDot');
+                const text = document.getElementById('apiStatusText');
+                
+                if (response.ok) {
+                    dot.style.background = '#10b981';
+                    text.textContent = 'Online';
+                    text.style.color = '#10b981';
+                } else {
+                    dot.style.background = '#ef4444';
+                    text.textContent = 'Offline';
+                    text.style.color = '#ef4444';
+                }
+            } catch (error) {
+                const dot = document.getElementById('apiStatusDot');
+                const text = document.getElementById('apiStatusText');
+                dot.style.background = '#f59e0b';
+                text.textContent = 'Error';
+                text.style.color = '#f59e0b';
+            }
+        }
+        
+        // Auto redirect jika sudah login
+        if (isLoggedIn()) {
+            const user = getUserData();
+            if (user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'user.html';
+            }
+        }
+        
+        // Check API status on load
+        document.addEventListener('DOMContentLoaded', checkApiStatus);
+        
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

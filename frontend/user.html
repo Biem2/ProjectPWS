@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard User - Nusantara Heritage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css">
+    <style>
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .api-key-display {
+            background: var(--light);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 15px 0;
+            font-family: monospace;
+            word-break: break-all;
+        }
+        .usage-meter {
+            height: 10px;
+            background: var(--gray-light);
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .usage-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+            border-radius: 5px;
+            transition: width 0.5s ease;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-landmark"></i>
+                Nusantara<span>Heritage</span>
+            </a>
+            <div class="nav-links">
+                <span style="color: var(--primary); font-weight: 500;">
+                    <i class="fas fa-user"></i> User Dashboard
+                </span>
+                <a href="#" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard -->
+    <div class="dashboard">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+                <h3 id="sidebarUserName">User</h3>
+                <p style="color: var(--gray); font-size: 0.9rem;">
+                    <i class="fas fa-envelope"></i> <span id="sidebarUserEmail"></span>
+                </p>
+            </div>
+            
+            <div class="sidebar-nav">
+                <a href="#" onclick="showSection('dashboard')" class="active">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                <a href="#" onclick="showSection('batik')">
+                    <i class="fas fa-tshirt"></i> Data Batik
+                </a>
+                <a href="#" onclick="showSection('dances')">
+                    <i class="fas fa-dancing"></i> Data Tarian
+                </a>
+                <a href="#" onclick="showSection('profile')">
+                    <i class="fas fa-user-cog"></i> Profil & API Key
+                </a>
+                <a href="#" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: var(--light); border-radius: var(--border-radius);">
+                <h4 style="margin-bottom: 10px;">API Status</h4>
+                <p style="color: var(--success); margin: 0;">
+                    <i class="fas fa-circle"></i> Connected
+                </p>
+                <p style="font-size: 0.9rem; color: var(--gray); margin-top: 10px;">
+                    Base URL: <code style="font-size: 0.8rem;">http://localhost:5000/api</code>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <div class="main-header">
+                <h1 id="pageTitle">Dashboard</h1>
+                <div>
+                    <button class="btn btn-sm btn-outline" onclick="refreshData()">
+                        <i class="fas fa-sync-alt"></i> Refresh
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Dashboard Section -->
+            <div id="dashboard" class="section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-key"></i>
+                        </div>
+                        <h3>API Key Status</h3>
+                        <p id="apiKeyStatus">Active</p>
+                        <small>Valid</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Rate Limit</h3>
+                        <p id="rateLimit">1000</p>
+                        <small>requests/day</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3>Total Data</h3>
+                        <p id="totalData">0</p>
+                        <small>Batik & Tarian</small>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Last Request</h3>
+                        <p id="lastRequest">-</p>
+                        <small>Today</small>
+                    </div>
+                </div>
+                
+                <!-- Quick Actions -->
+                <div style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-bolt"></i> Quick Actions</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                        <button class="btn btn-outline" onclick="showSection('batik')">
+                            <i class="fas fa-tshirt"></i> Lihat Data Batik
+                        </button>
+                        <button class="btn btn-outline" onclick="showSection('dances')">
+                            <i class="fas fa-dancing"></i> Lihat Data Tarian
+                        </button>
+                        <button class="btn btn-outline" onclick="showSection('profile')">
+                            <i class="fas fa-key"></i> Lihat API Key
+                        </button>
+                        <button class="btn btn-outline" onclick="copyApiKey()">
+                            <i class="fas fa-copy"></i> Salin API Key
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- API Usage -->
+                <div style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-top: 30px;">
+                    <h3 style="margin-bottom: 20px;"><i class="fas fa-chart-bar"></i> API Usage</h3>
+                    <div id="usageContainer">
+                        <p>Loading usage data...</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Batik Data Section -->
+            <div id="batik" class="section">
+                <h2><i class="fas fa-tshirt"></i> Data Batik Indonesia</h2>
+                <p style="color: var(--gray); margin-bottom: 20px;">Koleksi lengkap pola batik dari seluruh Indonesia</p>
+                
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <input type="text" id="searchBatik" placeholder="Cari batik..." style="flex: 1; padding: 12px; border: 2px solid var(--gray-light); border-radius: var(--border-radius);">
+                    <button class="btn btn-primary" onclick="loadBatikData()">
+                        <i class="fas fa-search"></i> Cari
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="batikTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Batik</th>
+                                <th>Asal Daerah</th>
+                                <th>Makna</th>
+                                <th>Warna Dominan</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="batikTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="batikMessage" class="message" style="margin-top: 20px;"></div>
+            </div>
+            
+            <!-- Dances Data Section -->
+            <div id="dances" class="section">
+                <h2><i class="fas fa-dancing"></i> Data Tarian Tradisional</h2>
+                <p style="color: var(--gray); margin-bottom: 20px;">Koleksi lengkap tarian tradisional Indonesia</p>
+                
+                <div style="display: flex; gap: 15px; margin-bottom: 20px;">
+                    <input type="text" id="searchDance" placeholder="Cari tarian..." style="flex: 1; padding: 12px; border: 2px solid var(--gray-light); border-radius: var(--border-radius);">
+                    <button class="btn btn-primary" onclick="loadDanceData()">
+                        <i class="fas fa-search"></i> Cari
+                    </button>
+                </div>
+                
+                <div class="table-container">
+                    <table id="danceTable" class="data-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Tarian</th>
+                                <th>Asal Daerah</th>
+                                <th>Jenis</th>
+                                <th>Deskripsi</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="danceTableBody">
+                            <!-- Data akan diisi oleh JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <div id="danceMessage" class="message" style="margin-top: 20px;"></div>
+            </div>
+            
+            <!-- Profile Section -->
+            <div id="profile" class="section">
+                <h2><i class="fas fa-user-cog"></i> Profil & API Key</h2>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                    <!-- User Info -->
+                    <div style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                        <h3 style="margin-bottom: 20px;"><i class="fas fa-user"></i> Informasi Profil</h3>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="color: var(--gray); font-size: 0.9rem;">Nama Lengkap</label>
+                            <p style="font-weight: 500;" id="profileName">Loading...</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="color: var(--gray); font-size: 0.9rem;">Email</label>
+                            <p style="font-weight: 500;" id="profileEmail">Loading...</p>
+                        </div>
+                        
+                        <div style="margin-bottom: 20px;">
+                            <label style="color: var(--gray); font-size: 0.9rem;">Organisasi</label>
+                            <p style="font-weight: 500;" id="profileOrganization">-</p>
+                        </div>
+                        
+                        <div>
+                            <label style="color: var(--gray); font-size: 0.9rem;">Role</label>
+                            <p style="font-weight: 500;"><span class="badge" style="background: var(--primary); color: white; padding: 5px 10px; border-radius: 20px; font-size: 0.8rem;">User</span></p>
+                        </div>
+                    </div>
+                    
+                    <!-- API Key Info -->
+                    <div style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--box-shadow);">
+                        <h3 style="margin-bottom: 20px;"><i class="fas fa-key"></i> Informasi API Key</h3>
+                        
+                        <div class="api-key-display">
+                            <strong>API Key Anda:</strong><br>
+                            <code id="profileApiKey">Loading...</code>
+                        </div>
+                        
+                        <div style="margin-top: 20px;">
+                            <button class="btn btn-primary" onclick="copyApiKey()" style="margin-right: 10px;">
+                                <i class="fas fa-copy"></i> Salin API Key
+                            </button>
+                            <button class="btn btn-outline" onclick="showApiUsage()">
+                                <i class="fas fa-chart-bar"></i> Lihat Penggunaan
+                            </button>
+                        </div>
+                        
+                        <div style="margin-top: 25px; padding-top: 20px; border-top: 1px solid var(--gray-light);">
+                            <h4><i class="fas fa-info-circle"></i> Cara Penggunaan</h4>
+                            <p style="font-size: 0.9rem; color: var(--gray);">
+                                Tambahkan header <code>x-api-key</code> dengan API Key Anda pada setiap request.
+                            </p>
+                            <pre style="background: var(--light); padding: 10px; border-radius: 5px; font-size: 0.8rem; margin-top: 10px;">
+<code>headers: {
+    'x-api-key': 'API_KEY_ANDA'
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- API Usage Stats -->
+                <div id="apiUsageSection" style="background: white; padding: 25px; border-radius: var(--border-radius); box-shadow: var(--box-shadow); margin-top: 30px; display: none;">
+                    <h3><i class="fas fa-chart-bar"></i> Statistik Penggunaan API</h3>
+                    <div id="apiUsageStats"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Batik Detail Modal -->
+    <div id="batikModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-tshirt"></i> Detail Batik</h2>
+                <button class="modal-close" onclick="closeModal('batikModal')">&times;</button>
+            </div>
+            <div id="batikModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Dance Detail Modal -->
+    <div id="danceModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-dancing"></i> Detail Tarian</h2>
+                <button class="modal-close" onclick="closeModal('danceModal')">&times;</button>
+            </div>
+            <div id="danceModalContent"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="user.js"></script>
+</body>
+</html>

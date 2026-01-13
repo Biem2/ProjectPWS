@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar - Nusantara Heritage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .result-card {
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: white;
+            padding: 40px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            display: none;
+        }
+        
+        .api-key-display {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            font-family: monospace;
+            word-break: break-all;
+            text-align: left;
+        }
+        
+        .secret-warning {
+            background: rgba(248, 150, 30, 0.1);
+            border: 2px solid var(--warning);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-landmark"></i>
+                Nusantara<span>Heritage</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html" class="active"><i class="fas fa-user-plus"></i> Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Register Page -->
+    <div class="auth-page">
+        <div class="auth-container">
+            <!-- Register Form -->
+            <div class="auth-card" id="registerFormCard">
+                <h1><i class="fas fa-user-plus"></i> Daftar Akun Baru</h1>
+                <p>Isi form berikut untuk mendapatkan API Key</p>
+                
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="name" required placeholder="Masukkan nama lengkap">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" required placeholder="contoh@email.com">
+                        <small style="color: var(--gray);">Pastikan email valid untuk verifikasi</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="organization"><i class="fas fa-building"></i> Organisasi (Opsional)</label>
+                        <input type="text" id="organization" placeholder="Nama organisasi/perusahaan">
+                    </div>
+                    
+                    <div class="warning" style="background: var(--light); padding: 20px; border-radius: var(--border-radius); margin-bottom: 25px;">
+                        <h4 style="color: var(--warning); margin-bottom: 10px;">
+                            <i class="fas fa-exclamation-triangle"></i> Informasi Penting
+                        </h4>
+                        <p style="color: var(--gray); margin: 0;">
+                            Setelah registrasi, Anda akan mendapatkan <strong>API Key</strong> dan <strong>API Secret</strong>.
+                            API Secret hanya ditampilkan sekali, simpan dengan aman!
+                        </p>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-key"></i> Daftar & Dapatkan API Key
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p>Sudah punya akun? <a href="login.html">Login disini</a></p>
+                    </div>
+                </form>
+                
+                <div id="message" class="message"></div>
+            </div>
+            
+            <!-- Result Card (shown after success) -->
+            <div class="result-card" id="resultCard">
+                <div style="font-size: 4rem; margin-bottom: 20px;">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h2>Registrasi Berhasil!</h2>
+                <p>Berikut adalah kredensial API Anda:</p>
+                
+                <div class="api-key-display">
+                    <div style="margin-bottom: 15px;">
+                        <strong>API Key:</strong><br>
+                        <code id="resultApiKey" style="color: white; font-size: 1.1rem;"></code>
+                        <button onclick="copyToClipboard('resultApiKey')" class="btn btn-sm" style="margin-top: 10px; background: rgba(255,255,255,0.2);">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                    
+                    <div>
+                        <strong>API Secret:</strong><br>
+                        <code id="resultApiSecret" style="color: #fbbf24; font-size: 1.1rem;"></code>
+                        <button onclick="copyToClipboard('resultApiSecret')" class="btn btn-sm" style="margin-top: 10px; background: rgba(248, 150, 30, 0.2);">
+                            <i class="fas fa-copy"></i> Salin
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="secret-warning">
+                    <h4 style="color: var(--warning); margin-bottom: 10px;">
+                        <i class="fas fa-exclamation-triangle"></i> PERINGATAN!
+                    </h4>
+                    <p style="color: white; margin: 0;">
+                        <strong>API Secret hanya ditampilkan sekali!</strong><br>
+                        Simpan di tempat yang aman. Jika hilang, Anda perlu mendaftar ulang.
+                    </p>
+                </div>
+                
+                <div style="display: flex; gap: 15px; margin-top: 30px;">
+                    <button onclick="goToDashboard()" class="btn btn-primary">
+                        <i class="fas fa-tachometer-alt"></i> Ke Dashboard
+                    </button>
+                    <button onclick="showExample()" class="btn" style="background: rgba(255,255,255,0.1); color: white;">
+                        <i class="fas fa-code"></i> Contoh Penggunaan
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="auth-info">
+                <h2><i class="fas fa-info-circle"></i> Tentang API Key</h2>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3><i class="fas fa-key"></i> Apa itu API Key?</h3>
+                    <p>API Key adalah kode unik yang digunakan untuk mengautentikasi request ke API Nusantara Heritage.</p>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3><i class="fas fa-shield-alt"></i> Keamanan</h3>
+                    <p>API Key dilindungi dengan rate limiting dan monitoring untuk mencegah penyalahgunaan.</p>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3><i class="fas fa-chart-line"></i> Rate Limit</h3>
+                    <p>Setiap API Key mendapatkan 1000 request per hari secara gratis.</p>
+                </div>
+                
+                <div style="background: var(--light); padding: 20px; border-radius: var(--border-radius);">
+                    <h3><i class="fas fa-code"></i> Contoh Request</h3>
+                    <pre style="background: var(--dark); color: white; padding: 15px; border-radius: 5px; overflow-x: auto; font-size: 0.9rem; margin: 10px 0;">
+<code>fetch('http://localhost:5000/api/batik-patterns', {
+    headers: {
+        'x-api-key': 'API_KEY_ANDA'
+    }
+})
+.then(response => response.json())
+.then(data => console.log(data));</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Example Modal -->
+    <div id="exampleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-code"></i> Contoh Penggunaan API</h2>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            
+            <div style="margin: 20px 0;">
+                <h3>JavaScript Fetch</h3>
+                <pre style="background: var(--light); padding: 15px; border-radius: 5px; overflow-x: auto;">
+<code>const API_KEY = 'API_KEY_ANDA';
+
+// Mengambil data batik
+fetch('http://localhost:5000/api/batik-patterns', {
+    headers: {
+        'x-api-key': API_KEY
+    }
+})
+.then(response => response.json())
+.then(data => {
+    console.log('Data batik:', data);
+    // Lakukan sesuatu dengan data
+})
+.catch(error => {
+    console.error('Error:', error);
+});</code></pre>
+            </div>
+            
+            <button onclick="closeModal()" class="btn btn-primary">Tutup</button>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Register form submission
+        document.getElementById('registerForm').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const organization = document.getElementById('organization').value.trim();
+            
+            // Basic validation
+            if (!name || !email) {
+                showMessage('error', 'Nama dan email harus diisi');
+                return;
+            }
+            
+            // Email validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showMessage('error', 'Format email tidak valid');
+                return;
+            }
+            
+            showMessage('loading', 'Mendaftarkan akun...');
+            
+            const result = await userRegister(name, email, organization);
+            
+            if (result.success) {
+                // Show success result
+                document.getElementById('registerFormCard').style.display = 'none';
+                document.getElementById('resultCard').style.display = 'block';
+                
+                // Display API Key and Secret
+                document.getElementById('resultApiKey').textContent = result.data.api_key;
+                document.getElementById('resultApiSecret').textContent = result.data.api_secret;
+                
+                // Show warning
+                alert('API Secret hanya ditampilkan sekali! Catat dan simpan dengan aman.');
+            } else {
+                showMessage('error', result.message);
+            }
+        };
+        
+        // Copy to clipboard
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Berhasil disalin ke clipboard!');
+            });
+        }
+        
+        // Go to dashboard
+        function goToDashboard() {
+            window.location.href = 'user.html';
+        }
+        
+        // Show example modal
+        function showExample() {
+            document.getElementById('exampleModal').classList.add('active');
+        }
+        
+        // Close modal
+        function closeModal() {
+            document.getElementById('exampleModal').classList.remove('active');
+        }
+        
+        // Show message
+        function showMessage(type, text) {
+            const messageDiv = document.getElementById('message');
+            
+            let html = '';
+            if (type === 'loading') {
+                html = `<div class="loading"><i class="fas fa-spinner fa-spin"></i> ${text}</div>`;
+            } else if (type === 'success') {
+                html = `<div class="success"><i class="fas fa-check-circle"></i> ${text}</div>`;
+            } else if (type === 'error') {
+                html = `<div class="error"><i class="fas fa-exclamation-circle"></i> ${text}</div>`;
+            }
+            
+            messageDiv.innerHTML = html;
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('exampleModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        };
+        
+        // Auto redirect jika sudah login
+        if (isLoggedIn()) {
+            const user = getUserData();
+            if (user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'user.html';
+            }
+        }
+    </script>
+</body>
+</html>

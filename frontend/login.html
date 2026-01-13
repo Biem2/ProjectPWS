@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Nusantara Heritage</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-landmark"></i>
+                Nusantara<span>Heritage</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="login.html" class="active"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html"><i class="fas fa-user-plus"></i> Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login Page -->
+    <div class="auth-page">
+        <div class="auth-container">
+            <!-- Login Form Card -->
+            <div class="auth-card">
+                <h1><i class="fas fa-sign-in-alt"></i> Masuk</h1>
+                <p>Pilih jenis login untuk melanjutkan</p>
+                
+                <!-- Login Type Tabs -->
+                <div style="display: flex; gap: 10px; margin-bottom: 30px;">
+                    <button id="tabUser" class="btn btn-primary" onclick="showTab('user')" style="flex: 1;">
+                        <i class="fas fa-user"></i> User Login
+                    </button>
+                    <button id="tabAdmin" class="btn btn-outline" onclick="showTab('admin')" style="flex: 1;">
+                        <i class="fas fa-user-shield"></i> Admin Login
+                    </button>
+                </div>
+                
+                <!-- User Login Form -->
+                <form id="userLoginForm" style="display: block;">
+                    <div class="form-group">
+                        <label for="userApiKey"><i class="fas fa-key"></i> API Key</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="userApiKey" required placeholder="Masukkan API Key Anda">
+                            <button type="button" onclick="togglePassword('userApiKey')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <small style="color: var(--gray); display: block; margin-top: 5px;">
+                            API Key didapat saat registrasi
+                        </small>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login sebagai User
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p>Belum punya API Key? <a href="register.html">Daftar disini</a></p>
+                    </div>
+                </form>
+                
+                <!-- Admin Login Form -->
+                <form id="adminLoginForm" style="display: none;">
+                    <div class="form-group">
+                        <label for="adminEmail"><i class="fas fa-envelope"></i> Email Admin</label>
+                        <input type="email" id="adminEmail" required placeholder="admin@example.com">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="adminPassword"><i class="fas fa-lock"></i> Password</label>
+                        <div class="input-with-icon">
+                            <input type="password" id="adminPassword" required placeholder="Masukkan password">
+                            <button type="button" onclick="togglePassword('adminPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <i class="fas fa-sign-in-alt"></i> Login sebagai Admin
+                    </button>
+                    
+                    <div style="text-align: center; margin-top: 20px;">
+                        <p>Hanya untuk administrator sistem</p>
+                    </div>
+                </form>
+                
+                <!-- Message Display -->
+                <div id="message" class="message"></div>
+            </div>
+            
+            <!-- Info Card -->
+            <div class="auth-info">
+                <h2><i class="fas fa-info-circle"></i> Informasi Login</h2>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3><i class="fas fa-user" style="color: var(--primary);"></i> User Login</h3>
+                    <p>Login dengan API Key yang didapat saat registrasi. Untuk mengakses data budaya melalui API.</p>
+                </div>
+                
+                <div style="margin-bottom: 25px;">
+                    <h3><i class="fas fa-user-shield" style="color: var(--secondary);"></i> Admin Login</h3>
+                    <p>Login dengan kredensial admin untuk mengelola sistem, data, dan user.</p>
+                </div>
+                
+                <div style="background: var(--light); padding: 20px; border-radius: var(--border-radius);">
+                    <h3><i class="fas fa-exclamation-triangle" style="color: var(--warning);"></i> Penting!</h3>
+                    <ul style="margin: 10px 0; padding-left: 20px;">
+                        <li>Simpan API Key dengan aman</li>
+                        <li>Jangan bagikan kredensial login</li>
+                        <li>Hubungi admin jika lupa password</li>
+                    </ul>
+                </div>
+                
+                <div style="margin-top: 30px;">
+                    <h3><i class="fas fa-question-circle"></i> Butuh Bantuan?</h3>
+                    <p>Hubungi kami: <a href="mailto:support@nusantaraheritage.id">support@nusantaraheritage.id</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        // Show/hide tabs
+        function showTab(tab) {
+            const userForm = document.getElementById('userLoginForm');
+            const adminForm = document.getElementById('adminLoginForm');
+            const userTab = document.getElementById('tabUser');
+            const adminTab = document.getElementById('tabAdmin');
+            
+            if (tab === 'user') {
+                userForm.style.display = 'block';
+                adminForm.style.display = 'none';
+                userTab.className = 'btn btn-primary';
+                adminTab.className = 'btn btn-outline';
+            } else {
+                userForm.style.display = 'none';
+                adminForm.style.display = 'block';
+                userTab.className = 'btn btn-outline';
+                adminTab.className = 'btn btn-primary';
+            }
+        }
+        
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const icon = input.nextElementSibling.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.className = 'fas fa-eye-slash';
+            } else {
+                input.type = 'password';
+                icon.className = 'fas fa-eye';
+            }
+        }
+        
+        // User login
+        document.getElementById('userLoginForm').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            const apiKey = document.getElementById('userApiKey').value.trim();
+            showMessage('loading', 'Memverifikasi API Key...');
+            
+            const result = await userLogin(apiKey);
+            
+            if (result.success) {
+                showMessage('success', 'Login berhasil! Mengalihkan...');
+                setTimeout(() => {
+                    window.location.href = 'user.html';
+                }, 1500);
+            } else {
+                showMessage('error', result.message);
+            }
+        };
+        
+        // Admin login
+        document.getElementById('adminLoginForm').onsubmit = async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+            showMessage('loading', 'Memverifikasi kredensial admin...');
+            
+            const result = await adminLogin(email, password);
+            
+            if (result.success) {
+                showMessage('success', 'Login admin berhasil! Mengalihkan...');
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 1500);
+            } else {
+                showMessage('error', result.message);
+            }
+        };
+        
+        // Show message
+        function showMessage(type, text) {
+            const messageDiv = document.getElementById('message');
+            
+            let html = '';
+            if (type === 'loading') {
+                html = `<div class="loading"><i class="fas fa-spinner fa-spin"></i> ${text}</div>`;
+            } else if (type === 'success') {
+                html = `<div class="success"><i class="fas fa-check-circle"></i> ${text}</div>`;
+            } else if (type === 'error') {
+                html = `<div class="error"><i class="fas fa-exclamation-circle"></i> ${text}</div>`;
+            }
+            
+            messageDiv.innerHTML = html;
+        }
+        
+        // Auto redirect jika sudah login
+        if (isLoggedIn()) {
+            const user = getUserData();
+            if (user.role === 'admin') {
+                window.location.href = 'admin.html';
+            } else {
+                window.location.href = 'user.html';
+            }
+        }
+    </script>
+</body>
+</html>

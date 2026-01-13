@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generate API Key - Budaya Indonesia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-landmark"></i>
+                Budaya<span>Indonesia</span>
+            </a>
+            <div class="nav-links">
+                <a href="index.html"><i class="fas fa-home"></i> Beranda</a>
+                <a href="login.html"><i class="fas fa-sign-in-alt"></i> Login</a>
+                <a href="register.html"><i class="fas fa-user-plus"></i> Daftar</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="api-key-page">
+        <div class="container">
+            <div class="api-key-content">
+                <h1><i class="fas fa-key"></i> Generate Your API Key</h1>
+                <p class="subtitle">Get access to Indonesia's cultural data through our REST API</p>
+                
+                <div class="api-features">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Fast & Reliable</h3>
+                        <p>99.9% uptime guarantee with low latency response</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Secure Access</h3>
+                        <p>HTTPS encryption and API key authentication</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Usage Analytics</h3>
+                        <p>Monitor your API usage in real-time dashboard</p>
+                    </div>
+                </div>
+                
+                <div class="api-key-form">
+                    <h2>Get Your API Key</h2>
+                    <p>You need to be logged in to generate an API key.</p>
+                    
+                    <div id="authStatus">
+                        <!-- Authentication status will be shown here -->
+                    </div>
+                    
+                    <div class="form-actions">
+                        <a href="login.html" class="btn btn-primary">
+                            <i class="fas fa-sign-in-alt"></i> Login to Generate Key
+                        </a>
+                        <a href="register.html" class="btn btn-secondary">
+                            <i class="fas fa-user-plus"></i> Register First
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="api-documentation">
+                    <h2><i class="fas fa-book"></i> API Documentation</h2>
+                    <div class="endpoints">
+                        <h3>Available Endpoints:</h3>
+                        <div class="endpoint">
+                            <code>GET /api/batiks</code>
+                            <p>Get all batik data</p>
+                        </div>
+                        <div class="endpoint">
+                            <code>GET /api/dances</code>
+                            <p>Get all traditional dance data</p>
+                        </div>
+                        <div class="endpoint">
+                            <code>GET /api/batiks/:id</code>
+                            <p>Get specific batik by ID</p>
+                        </div>
+                    </div>
+                    
+                    <div class="usage-example">
+                        <h3>Usage Example:</h3>
+                        <pre><code>const API_KEY = 'your-api-key-here';
+const response = await fetch('http://localhost:3000/api/batiks', {
+    headers: {
+        'x-api-key': API_KEY
+    }
+});
+const data = await response.json();</code></pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const authStatus = document.getElementById('authStatus');
+            
+            if (isLoggedIn()) {
+                const role = getUserRole();
+                const userName = localStorage.getItem('userName');
+                const apiKey = localStorage.getItem('apiKey');
+                
+                let html = `
+                    <div class="auth-success">
+                        <h3><i class="fas fa-check-circle"></i> Welcome, ${userName}!</h3>
+                        <p>You are logged in as <strong>${role}</strong></p>
+                `;
+                
+                if (apiKey) {
+                    html += `
+                        <div class="existing-key">
+                            <h4><i class="fas fa-key"></i> Your Existing API Key:</h4>
+                            <div class="key-display">
+                                <code>${apiKey}</code>
+                                <button class="btn btn-sm" onclick="copyKey('${apiKey}')">
+                                    <i class="fas fa-copy"></i> Copy
+                                </button>
+                            </div>
+                            <p><a href="${role === 'admin' ? 'admin.html' : 'user.html'}" class="btn btn-primary">
+                                <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                            </a></p>
+                        </div>
+                    `;
+                } else {
+                    html += `
+                        <div class="no-key">
+                            <p>You don't have an API key yet.</p>
+                            <a href="${role === 'admin' ? 'admin.html' : 'user.html'}" class="btn btn-primary">
+                                <i class="fas fa-key"></i> Generate API Key in Dashboard
+                            </a>
+                        </div>
+                    `;
+                }
+                
+                html += `</div>`;
+                authStatus.innerHTML = html;
+            } else {
+                authStatus.innerHTML = `
+                    <div class="auth-required">
+                        <div class="alert">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <p>Please login or register to generate an API key.</p>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+        
+        function copyKey(key) {
+            navigator.clipboard.writeText(key).then(() => {
+                alert('API Key copied to clipboard!');
+            });
+        }
+    </script>
+</body>
+</html>
